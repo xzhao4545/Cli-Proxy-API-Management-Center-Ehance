@@ -568,6 +568,7 @@ function EventRow({
           <TokenPopover event={event} triggerRef={tokenBtnRef} onClose={() => onTokenClick(event.id)} />
         ) : null}
       </td>
+      <td className={styles.cellDuration}>{event.ttft_ms? (event.completion_tokens/(event.duration_ms-event.ttft_ms)).toFixed(2) :'-'}</td>
       <td className={styles.cellReasoning}>{event.reasoning_effort || '-'}</td>
       <td className={styles.cellStatus}>
         <span className={isSuccess ? styles.badgeSuccess : styles.badgeFailure}>
@@ -1129,6 +1130,7 @@ export function UsagePage() {
                     <FilterableTh label={t('usage.duration')} className={styles.thDuration} />
                     <FilterableTh label={t('usage.ttft')} className={styles.thDuration} />
                     <FilterableTh label={t('usage.tokens')} className={styles.thTokens} />
+                    <FilterableTh label='TPS' className={styles.thDuration} />
                     <FilterableTh label={t('usage.reasoning_effort')} className={styles.thReasoning}>
                       <Select
                         className={thSelectClass(reasoningEffortFilter !== '')}
