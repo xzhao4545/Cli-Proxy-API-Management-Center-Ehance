@@ -12,7 +12,7 @@ import {
   IconX,
 } from '@/components/ui/icons';
 import { Select, type SelectOption } from '@/components/ui/Select';
-import { formatTTFT, responseModelNotice } from '@/features/usage/eventPresentation';
+import { formatAverageTPS, formatTTFT, responseModelNotice } from '@/features/usage/eventPresentation';
 import type {
   MetricsResponse,
   UsageEventsResponse,
@@ -568,7 +568,18 @@ function EventRow({
           <TokenPopover event={event} triggerRef={tokenBtnRef} onClose={() => onTokenClick(event.id)} />
         ) : null}
       </td>
-      <td className={styles.cellDuration}>{event.ttft_ms? (event.completion_tokens/(event.duration_ms-event.ttft_ms)).toFixed(2) :'-'}</td>
+      <td
+        className={styles.cellDuration}
+        title={[
+          t('usage.tps_hint'),
+          `${t('usage.token_completion')}: ${event.completion_tokens}`,
+          `${t('usage.token_reasoning')}: ${event.reasoning_tokens_present ? event.reasoning_tokens : '-'}`,
+          `${t('usage.duration')}: ${formatDuration(event.duration_ms)}`,
+          `${t('usage.ttft')}: ${formatTTFT(event.ttft_ms)}`,
+        ].join('\n')}
+      >
+        {formatAverageTPS(event.completion_tokens, event.duration_ms)}
+      </td>
       <td className={styles.cellReasoning}>{event.reasoning_effort || '-'}</td>
       <td className={styles.cellStatus}>
         <span className={isSuccess ? styles.badgeSuccess : styles.badgeFailure}>
@@ -1130,7 +1141,7 @@ export function UsagePage() {
                     <FilterableTh label={t('usage.duration')} className={styles.thDuration} />
                     <FilterableTh label={t('usage.ttft')} className={styles.thDuration} />
                     <FilterableTh label={t('usage.tokens')} className={styles.thTokens} />
-                    <FilterableTh label='TPS' className={styles.thDuration} />
+                    <FilterableTh label={t('usage.tps')} className={styles.thDuration} />
                     <FilterableTh label={t('usage.reasoning_effort')} className={styles.thReasoning}>
                       <Select
                         className={thSelectClass(reasoningEffortFilter !== '')}
@@ -1174,7 +1185,7 @@ export function UsagePage() {
                     ))
                   ) : (
                     <tr>
-                      <td className={styles.tableEmptyCell} colSpan={13}>
+                      <td className={styles.tableEmptyCell} colSpan={14}>
                         {t('usage.no_events')}
                       </td>
                     </tr>

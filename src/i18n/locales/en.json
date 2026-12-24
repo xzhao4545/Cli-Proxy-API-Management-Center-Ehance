@@ -2514,6 +2514,8 @@
     "stream_no": "Sync",
     "reasoning_effort": "Reasoning",
     "ttft": "TTFT",
+    "tps": "Avg TPS",
+    "tps_hint": "Output tokens divided by total request time in seconds, including time to first token.",
     "ttft_ms": "ms",
     "page_jump": "Page",
     "filter_search": "Type to filter",

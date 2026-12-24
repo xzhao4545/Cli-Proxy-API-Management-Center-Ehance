@@ -1,5 +1,17 @@
 import { expect, test } from 'bun:test';
-import { responseModelNotice } from '../src/features/usage/eventPresentation';
+import { formatAverageTPS, responseModelNotice } from '../src/features/usage/eventPresentation';
+
+test('average TPS uses the full request duration in seconds', () => {
+  expect(formatAverageTPS(3000, 30000)).toBe('100.00');
+  expect(formatAverageTPS(500, 10050)).toBe('49.75');
+});
+
+test('average TPS hides invalid measurements', () => {
+  for (const value of [0, -1, NaN, Infinity]) {
+    expect(formatAverageTPS(value, 1000)).toBe('-');
+    expect(formatAverageTPS(100, value)).toBe('-');
+  }
+});
 
 test('model notices distinguish substitutions and explicit blocks using backend matching rules', () => {
   const event = { model: 'gpt-5.4(high)', response_model: 'GPT-5.4-2026-05-13' };

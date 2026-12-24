@@ -2514,6 +2514,8 @@
     "stream_no": "Sync",
     "reasoning_effort": "Reasoning",
     "ttft": "TTFT",
+    "tps": "평균 TPS",
+    "tps_hint": "출력 토큰 수 ÷ 전체 요청 시간(초). 첫 토큰 대기 시간을 포함합니다.",
     "ttft_ms": "ms",
     "page_jump": "Page",
     "filter_search": "Type to filter",

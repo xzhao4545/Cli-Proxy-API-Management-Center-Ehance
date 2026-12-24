@@ -2514,6 +2514,8 @@
     "stream_no": "Sync",
     "reasoning_effort": "Reasoning",
     "ttft": "TTFT",
+    "tps": "Ort. TPS",
+    "tps_hint": "Çıktı token sayısı, ilk token bekleme süresi dahil toplam istek süresine (saniye) bölünür.",
     "ttft_ms": "ms",
     "page_jump": "Page",
     "filter_search": "Type to filter",

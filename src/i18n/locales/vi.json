@@ -2514,6 +2514,8 @@
     "stream_no": "Sync",
     "reasoning_effort": "Reasoning",
     "ttft": "TTFT",
+    "tps": "TPS TB",
+    "tps_hint": "Số token đầu ra chia cho tổng thời gian yêu cầu (giây), gồm cả thời gian chờ token đầu tiên.",
     "ttft_ms": "ms",
     "page_jump": "Page",
     "filter_search": "Type to filter",

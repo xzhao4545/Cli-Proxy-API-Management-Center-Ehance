@@ -1,6 +1,13 @@
 import type { UsageEvent } from '@/types/usage';
 import { HOUR_MS, MINUTE_MS } from '@/utils/time/durations';
 
+export function formatAverageTPS(tokens: number, durationMs: number): string {
+  if (!Number.isFinite(tokens) || tokens <= 0 || !Number.isFinite(durationMs) || durationMs <= 0) {
+    return '-';
+  }
+  return ((tokens * 1000) / durationMs).toFixed(2);
+}
+
 export function formatTTFT(ms: number | undefined): string {
   if (ms === undefined || !Number.isFinite(ms) || ms <= 0) return '-';
   if (ms < 1000) return `${ms}ms`;

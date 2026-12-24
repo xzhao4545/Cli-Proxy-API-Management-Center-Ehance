@@ -2538,6 +2538,8 @@
     "stream_no": "同步",
     "reasoning_effort": "推理強度",
     "ttft": "首Token",
+    "tps": "平均 TPS",
+    "tps_hint": "輸出 Token 數 ÷ 請求總耗時（秒），含首 Token 等待時間。",
     "ttft_ms": "毫秒",
     "page_jump": "跳頁",
     "filter_search": "輸入篩選",
